@@ -2,7 +2,7 @@
 
 Project Spring Boot Catalog API dengan login JWT dan proteksi endpoint `/api/products`.
 
-## Bukti Praktik
+## skrinsut
 
 **1. GET /api/products tanpa token (401 Unauthorized)**
 <img width="1920" height="1080" alt="Screenshot (768)" src="https://github.com/user-attachments/assets/76243d96-4713-463b-8ae9-b22ed043b38e" />
