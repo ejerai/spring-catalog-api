@@ -1,10 +1,13 @@
 package com.budiluhur.spring.catalog.api.service;
 
 import com.budiluhur.spring.catalog.api.dto.ProductCreateRequest;
+import com.budiluhur.spring.catalog.api.dto.ProductUpdateRequest;
+import com.budiluhur.spring.catalog.api.exception.DuplicateProductIdException;
 import com.budiluhur.spring.catalog.api.exception.ResourceNotFoundException;
 import com.budiluhur.spring.catalog.api.model.Product;
 import com.budiluhur.spring.catalog.api.repository.ProductRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -32,5 +35,34 @@ public class ProductService {
         product.setName(request.getName());
         product.setPrice(request.getPrice());
         return productRepository.save(product);
+    }
+
+    @Transactional
+    public Product updateProduct(String id, ProductUpdateRequest request) {
+        Product product = getProductById(id);
+
+        if (!id.equals(request.getId())) {
+            if (productRepository.existsById(request.getId())) {
+                throw new DuplicateProductIdException(
+                        "Produk dengan ID '" + request.getId() + "' sudah digunakan.");
+            }
+
+            Product renamedProduct = new Product(
+                    request.getId(),
+                    request.getName(),
+                    request.getPrice());
+            productRepository.delete(product);
+            productRepository.flush();
+            return productRepository.save(renamedProduct);
+        }
+
+        product.setName(request.getName());
+        product.setPrice(request.getPrice());
+        return productRepository.save(product);
+    }
+
+    public void deleteProduct(String id) {
+        Product product = getProductById(id);
+        productRepository.delete(product);
     }
 }
